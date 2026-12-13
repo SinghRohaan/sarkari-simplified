@@ -8,6 +8,10 @@ Government notices are dense, typed, stamped paper. People forward them on Whats
 
 **The one memorable thing:** a strip of red tape tied across the corner of the input "file". When a summary is ready, the tape is cut (one short, orchestrated animation) and the file opens. That is the only decorative motion on the site.
 
+## Reference mockups
+
+The build should match these: [landing](docs/mockup-landing.png), [result](docs/mockup-result.png), [Hindi on mobile](docs/mockup-hindi-mobile.png).
+
 ## Colour
 
 | Name | Hex | Use |
