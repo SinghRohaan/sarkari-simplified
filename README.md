@@ -13,6 +13,10 @@ Then send it to your family on WhatsApp in one tap.
 
 > Not an official government service. Always check the original notice.
 
+![Day 1: a sample property-tax notice, simplified](docs/day1.png)
+
+Try it locally: run `python3 -m http.server` in this folder and open http://localhost:8000, then pick a sample.
+
 ## Privacy
 
 Runs entirely in your browser. There's no server and no account. Your notice is only sent to the AI provider you choose, using your own API key.
@@ -24,7 +28,7 @@ Built in public, one day at a time.
 | Day | What ships | Status |
 |---|---|---|
 | 0 | Plan, design direction | ✅ |
-| 1 | Landing page, paste box, summary layout, three sample notices | ⏳ |
+| 1 | Landing page, paste box, summary layout, three sample notices | ✅ |
 | 2 | Bring your own API key, English / हिंदी / मराठी, proof quotes | ⏳ |
 | 3 | Upload PDFs and photos, including scanned notices | ⏳ |
 | 4 | Send on WhatsApp, download a share card | ⏳ |
