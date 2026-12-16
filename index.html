@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sarkari Simplified: government notices in plain words</title>
+<meta name="description" content="Paste a government notice, circular or GR and get what it says, who it affects, deadlines with proof, and what to do. In English, Hindi or Marathi." />
+<link rel="preload" href="fonts/anek-latin-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="css/fonts.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<main>
+  <section class="wrap" id="landing">
+    <div class="bar">
+      <a class="logo" href="./">sarkari <span>simplified</span></a>
+      <a class="link" href="https://github.com/SinghRohaan/sarkari-simplified">Source code</a>
+    </div>
+
+    <h1>Government notices, in words you'd actually use.</h1>
+    <p class="lede">Paste the notice text. Get what it says, who it affects, and what you need to do.</p>
+
+    <div class="file">
+      <div class="tape" id="tape" aria-hidden="true"><i></i><i></i></div>
+      <label class="tab" for="notice">Your notice</label>
+      <div class="cover">
+        <textarea id="notice" placeholder="Paste the notice text here…" spellcheck="false"></textarea>
+      </div>
+    </div>
+
+    <div class="row">
+      <button class="btn" id="simplify">Simplify</button>
+      <div class="lang" role="group" aria-label="Language of the summary">
+        <button type="button" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिंदी</button>
+        <button type="button" data-lang="mr" lang="mr" aria-pressed="false">मराठी</button>
+      </div>
+      <span class="samples">or try a sample:
+        <button type="button" data-sample="scholarship">scholarship</button>,
+        <button type="button" data-sample="propertyTax">property tax</button>,
+        <button type="button" data-sample="rationCard">ration card</button>
+      </span>
+    </div>
+    <p class="hint" id="hint" role="status" hidden></p>
+    <p class="notice-line">Not an official government service. Always check the original notice.</p>
+  </section>
+
+  <section class="wrap" id="result" hidden aria-labelledby="says">
+    <div class="bar">
+      <a class="logo" href="./">sarkari <span>simplified</span></a>
+      <button class="link" id="again" type="button">New notice</button>
+    </div>
+
+    <div class="result">
+      <aside class="orig" aria-label="Original notice">
+        <details id="origDetails" open>
+          <summary>Show the original notice</summary>
+          <h2 id="origTitle">Original notice</h2>
+          <div id="origBody"></div>
+        </details>
+      </aside>
+
+      <div class="plain">
+        <h2>What it says</h2>
+        <p class="says" id="says" tabindex="-1"></p>
+        <h2>Who it affects</h2>
+        <p id="who"></p>
+        <h2>Deadlines &amp; amounts</h2>
+        <div id="deadlines"></div>
+        <h2>What you should do</h2>
+        <ul class="todo" id="todo"></ul>
+        <p class="notice-line">Not an official government service. Always check the original notice.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Built in public by <a href="https://github.com/SinghRohaan">@SinghRohaan</a>.</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
