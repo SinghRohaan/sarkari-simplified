@@ -87,7 +87,9 @@ h1 { font: 800 clamp(40px, 6.2vw, 68px)/.98 var(--display); letter-spacing: -.02
 .dl { display: block; width: 100%; text-align: left; background: #fff; border: 0; border-left: 4px solid var(--tape); border-radius: 10px; padding: 14px 16px; margin-top: 8px; font-size: 16px; }
 .dl b { color: var(--tape); font: 800 21px var(--display); margin-right: 8px; }
 .dl .q { display: block; margin-top: 6px; font-size: 14px; color: var(--carbon); border-left: 2px solid var(--carbon); padding-left: 10px; font-style: italic; }
-.dl:hover, .dl.hot { box-shadow: 0 0 0 2px var(--carbon); }
+.dl.hot, .dl:focus-visible { box-shadow: 0 0 0 2px var(--carbon); }
+/* touch screens fake a hover after a tap; only outline on a real pointer hover */
+@media (hover: hover) { .dl:hover { box-shadow: 0 0 0 2px var(--carbon); } }
 ul.todo { list-style: none; }
 ul.todo li { padding-left: 28px; position: relative; margin: 6px 0; }
 ul.todo li::before { content: "✓"; position: absolute; left: 4px; color: var(--stamp); font-weight: 700; }
