@@ -51,6 +51,15 @@ h1 { font: 800 clamp(40px, 6.2vw, 68px)/.98 var(--display); letter-spacing: -.02
 .cover textarea::placeholder { color: #8A8C96; }
 .cover textarea:focus-visible { outline-offset: 0; }
 
+.file.over .cover { box-shadow: 0 0 0 3px var(--carbon); }
+.filerow { display: flex; gap: 8px 14px; align-items: center; flex-wrap: wrap; margin-top: 12px; font-size: 14px; color: #5B5137; }
+.pick { background: var(--sheet); border: 0; border-radius: 999px; padding: 9px 18px; font-weight: 600; font-size: 15px; color: var(--ink); }
+.pick:hover { background: #fff; }
+.filestatus { margin-top: 12px; background: var(--sheet); border-radius: 6px; padding: 10px 14px; font-size: 15px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.filestatus p { flex: 1 1 100%; }
+.filestatus .textbtn { padding: 0; }
+progress { flex: 1; height: 8px; accent-color: var(--carbon); min-width: 120px; }
+
 /* the red tape: the one decorative motion on the site */
 .tape { position: absolute; top: 22px; left: -26px; width: 150px; height: 26px; pointer-events: none; z-index: 2; transform: rotate(-32deg); }
 .tape i { position: absolute; top: 0; height: 100%; width: 50%; background: var(--tape); box-shadow: 0 2px 0 rgba(0,0,0,.12); }

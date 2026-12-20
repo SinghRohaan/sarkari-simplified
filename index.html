@@ -21,13 +21,23 @@
     </div>
 
     <h1>Government notices, in words you'd actually use.</h1>
-    <p class="lede">Paste the notice text. Get what it says, who it affects, and what you need to do.</p>
+    <p class="lede">Paste it, upload it, or snap a photo. Get what it says, who it affects, and what you need to do.</p>
 
     <div class="file">
       <div class="tape" id="tape" aria-hidden="true"><i></i><i></i></div>
       <label class="tab" for="notice">Your notice</label>
       <div class="cover">
-        <textarea id="notice" placeholder="Paste the notice text here…" spellcheck="false"></textarea>
+        <textarea id="notice" placeholder="Paste the notice text here, or drop a PDF or photo…" spellcheck="false"></textarea>
+        <div class="filerow">
+          <button class="pick" id="pick" type="button">Upload a PDF or photo</button>
+          <input id="file" type="file" accept="application/pdf,image/*,.pdf" hidden />
+          <span>Files are read on your device.</span>
+        </div>
+        <div class="filestatus" id="fileStatus" hidden>
+          <p role="status"><span id="fileMsg"></span> <button class="textbtn" id="rescan" type="button" hidden>Read it as a picture instead</button></p>
+          <progress id="progress" max="1" aria-label="Reading the file" hidden></progress>
+          <button class="textbtn" id="stop" type="button" hidden>Stop</button>
+        </div>
       </div>
     </div>
 

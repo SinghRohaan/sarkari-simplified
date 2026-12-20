@@ -4,6 +4,7 @@ import { labels } from './labels.js';
 import { openSettings } from './settings.js';
 import { getKey, getProvider } from './keys.js';
 import { summarise } from './ai.js';
+import { isReading, clearFile } from './filebox.js';
 import { markOriginal, splitNotice } from './quotes.js';
 
 const $ = (id) => document.getElementById(id);
@@ -81,6 +82,7 @@ const resultHint = (msg) => say('resultHint', msg);
 
 document.querySelectorAll('[data-sample]').forEach((b) => {
   b.addEventListener('click', () => {
+    clearFile();
     const sampleKey = b.dataset.sample;
     const s = samples[sampleKey];
     $('notice').value = s.original.join('\n\n');
@@ -111,9 +113,13 @@ function setBusy(on) {
 
 async function simplify() {
   if (busy) return;
+  if (isReading()) {
+    hint('Your file is still being read. Press Simplify once the text appears.');
+    return;
+  }
   const text = $('notice').value.trim();
   if (!text) {
-    hint('Paste the text of a notice first, or try one of the samples.');
+    hint('Paste or upload a notice first, or try one of the samples.');
     $('notice').focus();
     return;
   }
@@ -180,5 +186,6 @@ $('again').addEventListener('click', () => {
   $('landing').hidden = false;
   $('tape').classList.remove('cut');
   $('notice').value = '';
+  clearFile();
   $('notice').focus();
 });
