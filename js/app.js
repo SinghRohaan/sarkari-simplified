@@ -1,5 +1,8 @@
 import { samples } from './samples.js';
-import './settings.js';
+import { openSettings } from './settings.js';
+import { getKey, getProvider } from './keys.js';
+import { summarise } from './ai.js';
+import { markOriginal, splitNotice } from './quotes.js';
 
 const $ = (id) => document.getElementById(id);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,35 +18,25 @@ document.querySelectorAll('.lang button').forEach((b) => {
   });
 });
 
-// ---------- original notice with cited lines marked ----------
-// Wraps each quote in a <mark> so a deadline can point at the exact words it came from.
-export function markOriginal(paragraphs, quotes) {
-  return paragraphs.map((p) => {
-    let html = esc(p);
-    quotes.forEach((q, i) => {
-      const needle = esc(q);
-      const at = html.indexOf(needle);
-      if (at !== -1 && !html.includes(`data-q="${i}"`)) {
-        html = html.slice(0, at) + `<mark data-q="${i}">${needle}</mark>` + html.slice(at + needle.length);
-      }
-    });
-    return `<p>${html.replace(/\n/g, '<br>')}</p>`;
-  }).join('');
-}
-
 function link(i, on) {
-  document.querySelectorAll(`[data-q="${i}"]`).forEach((el) => el.classList.toggle('hot', on));
+  document.querySelectorAll(`[data-q~="${i}"]`).forEach((el) => el.classList.toggle('hot', on));
 }
 
-function render(sample) {
-  const s = sample.summary;
-  $('origTitle').innerHTML = `Original notice <span class="sample-tag">Sample</span>`;
-  $('origBody').innerHTML = markOriginal(sample.original, s.deadlines.map((d) => d.quote));
+// notice: { original: [paragraphs], summary, sample: true|false }
+function render(notice) {
+  const s = notice.summary;
+  $('origTitle').innerHTML = `Original notice${notice.sample ? ' <span class="sample-tag">Sample</span>' : ''}`;
+  $('origBody').innerHTML = markOriginal(notice.original, s.deadlines.map((d) => d.quote));
   $('says').textContent = s.says;
   $('who').textContent = s.who;
   $('deadlines').innerHTML = s.deadlines.map((d, i) =>
-    `<button type="button" class="dl" data-q="${i}" aria-describedby="q${i}"><b>${esc(d.value)}</b>${esc(d.item)}` +
-    `<span class="q" id="q${i}">"${esc(d.quote)}"</span></button>`).join('');
+    `<button type="button" class="dl${d.verified === false ? ' unsure' : ''}" data-q="${i}" aria-describedby="q${i}"><b>${esc(d.value)}</b>${esc(d.item)}` +
+    (d.verified === false
+      ? `<span class="q" id="q${i}">Couldn't verify: these words aren't in the notice. Check the original before relying on this.</span></button>`
+      : `<span class="q" id="q${i}">"${esc(d.quote)}"</span></button>`)).join('') ||
+    '<p>No dates or amounts found in this notice.</p>';
+  $('note').hidden = !s.note;
+  $('note').textContent = s.note ? `Worth checking: ${s.note}` : '';
   $('todo').innerHTML = s.todo.map((t) => `<li>${esc(t)}</li>`).join('');
 
   // hover or tap a deadline: its source line lights up in the original
@@ -54,7 +47,7 @@ function render(sample) {
     el.addEventListener('focus', () => link(i, true));
     el.addEventListener('blur', () => link(i, false));
     el.addEventListener('click', () => {
-      const mark = document.querySelector(`mark[data-q="${i}"]`);
+      const mark = document.querySelector(`mark[data-q~="${i}"]`);
       if (!mark) return;
       $('origDetails').open = true;
       link(i, true);
@@ -67,11 +60,11 @@ function render(sample) {
 }
 
 // ---------- the one animation: cut the red tape, then open the file ----------
-function open(sample) {
+function open(notice) {
   const tape = $('tape');
   tape.classList.add('cut');
   setTimeout(() => {
-    render(sample);
+    render(notice);
     $('landing').hidden = true;
     $('result').hidden = false;
     window.scrollTo(0, 0);
@@ -89,20 +82,56 @@ document.querySelectorAll('[data-sample]').forEach((b) => {
     const s = samples[b.dataset.sample];
     $('notice').value = s.original.join('\n\n');
     hint('');
-    open(s);
+    open({ ...s, sample: true });
   });
 });
 
-$('simplify').addEventListener('click', () => {
+const problems = {
+  'bad-key': 'That key didn\'t work. Check it was copied in full, then save it again.',
+  quota: 'Your key has hit its limit or run out of credit. Wait a minute and try again, or check your plan with the provider.',
+  busy: 'The AI service is busy or slow right now. Your text is still here; try again in a minute.',
+  network: 'Couldn\'t reach the AI service. Check your internet connection, then try again.',
+  'too-long': 'This notice is too long to do in one go. Paste only the pages that matter to you.',
+  refused: 'The AI service declined to read this text. Check that you pasted the right notice.',
+  'not-a-notice': 'This doesn\'t look like a government notice. Paste the full text of the notice, circular or letter.',
+  garbled: 'The answer came back incomplete, so it isn\'t shown. Try again.',
+  rejected: 'The AI service didn\'t accept the request. Try again, or switch provider under "AI key".',
+};
+
+let busy = false;
+function setBusy(on) {
+  busy = on;
+  $('simplify').setAttribute('aria-disabled', String(on));
+  $('simplify').textContent = on ? 'Reading the notice…' : 'Simplify';
+}
+
+async function simplify() {
+  if (busy) return;
   const text = $('notice').value.trim();
   if (!text) {
     hint('Paste the text of a notice first, or try one of the samples.');
     $('notice').focus();
     return;
   }
-  // Day 2 connects this to an AI model using your own API key.
-  hint('Simplifying your own notices arrives in the next update. For now, try one of the samples to see how it works.');
-});
+  const provider = getProvider();
+  const key = getKey(provider);
+  if (!key) {
+    openSettings(simplify);
+    return;
+  }
+  hint('');
+  setBusy(true);
+  try {
+    const summary = await summarise({ provider, key, notice: text, lang });
+    open({ original: splitNotice(text), summary });
+  } catch (e) {
+    hint(problems[e.code] ?? problems.garbled);
+    if (e.code === 'bad-key') openSettings(simplify);
+  } finally {
+    setBusy(false);
+  }
+}
+$('simplify').addEventListener('click', simplify);
 
 $('again').addEventListener('click', () => {
   $('result').hidden = true;

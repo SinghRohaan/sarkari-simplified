@@ -92,6 +92,12 @@ h1 { font: 800 clamp(40px, 6.2vw, 68px)/.98 var(--display); letter-spacing: -.02
 .dl.hot, .dl:focus-visible { box-shadow: 0 0 0 2px var(--carbon); }
 /* touch screens fake a hover after a tap; only outline on a real pointer hover */
 @media (hover: hover) { .dl:hover { box-shadow: 0 0 0 2px var(--carbon); } }
+/* the quote isn't in the notice: drop the red, say so */
+.dl.unsure { border-left: 4px dashed var(--muted); }
+.dl.unsure b { color: var(--ink); }
+.dl.unsure .q { color: var(--ink); border-left-color: var(--muted); font-style: normal; }
+.note { margin-top: 18px; background: #fff; border-radius: 8px; padding: 12px 16px; font-size: 15px; }
+.btn[aria-disabled="true"] { background: #5D6070; cursor: progress; }
 ul.todo { list-style: none; }
 ul.todo li { padding-left: 28px; position: relative; margin: 6px 0; }
 ul.todo li::before { content: "✓"; position: absolute; left: 4px; color: var(--stamp); font-weight: 700; }
