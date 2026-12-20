@@ -75,6 +75,8 @@ h1 { font: 800 clamp(40px, 6.2vw, 68px)/.98 var(--display); letter-spacing: -.02
 .hint { margin-top: 12px; font-size: 15px; color: var(--ink); background: #fff; border-left: 4px solid var(--carbon); padding: 10px 14px; border-radius: 6px; max-width: 780px; }
 
 /* result */
+#result > .lang { margin-top: 22px; }
+:lang(hi).says, :lang(mr).says, :lang(hi) > .says, :lang(mr) > .says { line-height: 1.38; letter-spacing: 0; }
 .result { display: grid; grid-template-columns: .9fr 1.1fr; gap: 28px; margin-top: 30px; align-items: start; }
 .orig { background: var(--orig); border: 1px solid var(--line); border-radius: 8px; padding: 22px 24px; font-size: 14px; line-height: 1.65; color: #6F717C; position: sticky; top: 16px; }
 .orig h2 { font: 600 13px var(--body); color: var(--muted); margin-bottom: 10px; }

@@ -51,29 +51,35 @@
   <section class="wrap" id="result" hidden aria-labelledby="says">
     <div class="bar">
       <a class="logo" href="./">sarkari <span>simplified</span></a>
-      <button class="link" id="again" type="button">New notice</button>
+      <button class="link" id="again" data-label="again" type="button">New notice</button>
     </div>
+    <div class="lang" role="group" aria-label="Language of the summary">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिंदी</button>
+      <button type="button" data-lang="mr" lang="mr" aria-pressed="false">मराठी</button>
+    </div>
+    <p class="hint" id="resultHint" role="status" hidden></p>
 
     <div class="result">
       <aside class="orig" aria-label="Original notice">
         <details id="origDetails" open>
-          <summary>Show the original notice</summary>
+          <summary data-label="showOriginal">Show the original notice</summary>
           <h2 id="origTitle">Original notice</h2>
           <div id="origBody"></div>
         </details>
       </aside>
 
-      <div class="plain">
-        <h2>What it says</h2>
+      <div class="plain" id="plain">
+        <h2 data-label="says">What it says</h2>
         <p class="says" id="says" tabindex="-1"></p>
-        <h2>Who it affects</h2>
+        <h2 data-label="who">Who it affects</h2>
         <p id="who"></p>
-        <h2>Deadlines &amp; amounts</h2>
+        <h2 data-label="deadlines">Deadlines &amp; amounts</h2>
         <div id="deadlines"></div>
-        <h2>What you should do</h2>
+        <h2 data-label="todo">What you should do</h2>
         <ul class="todo" id="todo"></ul>
         <p class="note" id="note" hidden></p>
-        <p class="notice-line">Not an official government service. Always check the original notice.</p>
+        <p class="notice-line" data-label="disclaimer">Not an official government service. Always check the original notice.</p>
       </div>
     </div>
   </section>

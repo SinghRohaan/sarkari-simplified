@@ -1,4 +1,6 @@
 import { samples } from './samples.js';
+import { sampleSummary } from './samples.translations.js';
+import { labels } from './labels.js';
 import { openSettings } from './settings.js';
 import { getKey, getProvider } from './keys.js';
 import { summarise } from './ai.js';
@@ -9,34 +11,31 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 let lang = 'en';
-
-// ---------- language switch (labels only until the AI arrives) ----------
-document.querySelectorAll('.lang button').forEach((b) => {
-  b.addEventListener('click', () => {
-    lang = b.dataset.lang;
-    document.querySelectorAll('.lang button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-  });
-});
+// The notice on screen: { original: [paragraphs], text, sampleKey, summaries: { en, hi, mr } }
+let current = null;
 
 function link(i, on) {
   document.querySelectorAll(`[data-q~="${i}"]`).forEach((el) => el.classList.toggle('hot', on));
 }
 
-// notice: { original: [paragraphs], summary, sample: true|false }
 function render(notice) {
-  const s = notice.summary;
-  $('origTitle').innerHTML = `Original notice${notice.sample ? ' <span class="sample-tag">Sample</span>' : ''}`;
+  const s = notice.summaries[lang];
+  const l = labels[lang];
+  $('result').querySelectorAll('[data-label]').forEach((el) => { el.textContent = l[el.dataset.label]; el.lang = lang; });
+  $('plain').lang = lang;
+  $('origTitle').lang = lang;
+  $('origTitle').innerHTML = `${l.original}${notice.sampleKey ? ` <span class="sample-tag">${l.sample}</span>` : ''}`;
   $('origBody').innerHTML = markOriginal(notice.original, s.deadlines.map((d) => d.quote));
   $('says').textContent = s.says;
   $('who').textContent = s.who;
   $('deadlines').innerHTML = s.deadlines.map((d, i) =>
     `<button type="button" class="dl${d.verified === false ? ' unsure' : ''}" data-q="${i}" aria-describedby="q${i}"><b>${esc(d.value)}</b>${esc(d.item)}` +
     (d.verified === false
-      ? `<span class="q" id="q${i}">Couldn't verify: these words aren't in the notice. Check the original before relying on this.</span></button>`
+      ? `<span class="q" id="q${i}">${l.unsure}</span></button>`
       : `<span class="q" id="q${i}">"${esc(d.quote)}"</span></button>`)).join('') ||
-    '<p>No dates or amounts found in this notice.</p>';
+    `<p>${l.none}</p>`;
   $('note').hidden = !s.note;
-  $('note').textContent = s.note ? `Worth checking: ${s.note}` : '';
+  $('note').textContent = s.note ? `${l.note} ${s.note}` : '';
   $('todo').innerHTML = s.todo.map((t) => `<li>${esc(t)}</li>`).join('');
 
   // hover or tap a deadline: its source line lights up in the original
@@ -54,17 +53,18 @@ function render(notice) {
       mark.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
     });
   });
-
-  // on phones the plain version comes first and the original stays folded
-  $('origDetails').open = window.matchMedia('(min-width: 861px)').matches;
 }
 
 // ---------- the one animation: cut the red tape, then open the file ----------
 function open(notice) {
+  current = notice;
   const tape = $('tape');
   tape.classList.add('cut');
   setTimeout(() => {
     render(notice);
+    resultHint('');
+    // on phones the plain version comes first and the original stays folded
+    $('origDetails').open = window.matchMedia('(min-width: 861px)').matches;
     $('landing').hidden = true;
     $('result').hidden = false;
     window.scrollTo(0, 0);
@@ -72,17 +72,21 @@ function open(notice) {
   }, reduced ? 0 : 480);
 }
 
-function hint(msg) {
-  $('hint').textContent = msg;
-  $('hint').hidden = !msg;
+function say(id, msg) {
+  $(id).textContent = msg;
+  $(id).hidden = !msg;
 }
+const hint = (msg) => say('hint', msg);
+const resultHint = (msg) => say('resultHint', msg);
 
 document.querySelectorAll('[data-sample]').forEach((b) => {
   b.addEventListener('click', () => {
-    const s = samples[b.dataset.sample];
+    const sampleKey = b.dataset.sample;
+    const s = samples[sampleKey];
     $('notice').value = s.original.join('\n\n');
     hint('');
-    open({ ...s, sample: true });
+    const summaries = Object.fromEntries(['en', 'hi', 'mr'].map((l) => [l, sampleSummary(samples, sampleKey, l)]));
+    open({ original: s.original, sampleKey, summaries });
   });
 });
 
@@ -122,8 +126,10 @@ async function simplify() {
   hint('');
   setBusy(true);
   try {
-    const summary = await summarise({ provider, key, notice: text, lang });
-    open({ original: splitNotice(text), summary });
+    const asked = lang;
+    const summary = await summarise({ provider, key, notice: text, lang: asked });
+    showLang(asked);
+    open({ original: splitNotice(text), text, summaries: { [asked]: summary } });
   } catch (e) {
     hint(problems[e.code] ?? problems.garbled);
     if (e.code === 'bad-key') openSettings(simplify);
@@ -133,7 +139,43 @@ async function simplify() {
 }
 $('simplify').addEventListener('click', simplify);
 
+// ---------- language switch: one choice, shown on both screens ----------
+function showLang(next) {
+  lang = next;
+  document.querySelectorAll('.lang button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.lang === next)));
+}
+
+async function switchLang(next) {
+  const before = lang;
+  const notice = current;
+  if (busy || next === before) return;
+  showLang(next);
+  if (!notice) return;
+  if (!notice.summaries[next]) {
+    // your own notice: ask the AI again, then keep the answer so switching back is instant
+    busy = true;
+    resultHint(labels[next].translating);
+    try {
+      const provider = getProvider();
+      notice.summaries[next] = await summarise({ provider, key: getKey(provider), notice: notice.text, lang: next });
+    } catch (e) {
+      if (current === notice) {
+        showLang(before);
+        resultHint(problems[e.code] ?? problems.garbled);
+      }
+      return;
+    } finally {
+      busy = false;
+    }
+    if (current !== notice) return;
+    resultHint('');
+  }
+  render(notice);
+}
+document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => switchLang(b.dataset.lang)));
+
 $('again').addEventListener('click', () => {
+  current = null;
   $('result').hidden = true;
   $('landing').hidden = false;
   $('tape').classList.remove('cut');
