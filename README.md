@@ -42,7 +42,7 @@ Built in public, one day at a time.
 | 1 | Landing page, paste box, summary layout, three sample notices | ✅ |
 | 2 | Bring your own API key, English / हिंदी / मराठी, proof quotes ([screenshot](docs/day2.png)) | ✅ |
 | 3 | Upload PDFs and photos, including scanned notices ([screenshot](docs/day3.png)) | ✅ |
-| 4 | Send on WhatsApp, download a share card | ⏳ |
+| 4 | Send on WhatsApp, download a share card ([card](docs/day4.png)) | ✅ |
 | 5 | Polish, accessibility, live on GitHub Pages | ⏳ |
 
 Design decisions live in [DESIGN.md](DESIGN.md).
