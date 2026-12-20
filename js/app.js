@@ -1,4 +1,5 @@
 import { samples } from './samples.js';
+import './settings.js';
 
 const $ = (id) => document.getElementById(id);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

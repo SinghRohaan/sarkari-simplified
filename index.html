@@ -14,7 +14,10 @@
   <section class="wrap" id="landing">
     <div class="bar">
       <a class="logo" href="./">sarkari <span>simplified</span></a>
-      <a class="link" href="https://github.com/SinghRohaan/sarkari-simplified">Source code</a>
+      <nav class="links">
+        <button class="link" id="openSettings" type="button">AI key</button>
+        <a class="link" href="https://github.com/SinghRohaan/sarkari-simplified">Source code</a>
+      </nav>
     </div>
 
     <h1>Government notices, in words you'd actually use.</h1>
@@ -74,6 +77,28 @@
     </div>
   </section>
 </main>
+
+<dialog id="settings" aria-labelledby="settingsTitle">
+  <form id="keyForm" novalidate>
+    <h2 id="settingsTitle">Add your AI key</h2>
+    <p>Samples work without one. To simplify your own notice, use a key from either provider.</p>
+    <fieldset>
+      <legend>Provider</legend>
+      <label><input type="radio" name="provider" value="gemini" checked /> Google Gemini</label>
+      <label><input type="radio" name="provider" value="claude" /> Anthropic Claude</label>
+    </fieldset>
+    <label class="field" for="key">Your key</label>
+    <input id="key" type="password" autocomplete="off" spellcheck="false" />
+    <p class="small"><a id="keyLink" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Get a Gemini key</a></p>
+    <p class="small">Stored only in this browser. Your notice and key are sent only to the provider you pick.</p>
+    <p class="small status" id="keyStatus" role="status"></p>
+    <div class="actions">
+      <button class="btn" type="submit">Save key</button>
+      <button class="btn ghost" type="button" id="closeSettings">Close</button>
+      <button class="textbtn" type="button" id="forget" hidden>Forget key</button>
+    </div>
+  </form>
+</dialog>
 <footer>Built in public by <a href="https://github.com/SinghRohaan">@SinghRohaan</a>.</footer>
 <script type="module" src="js/app.js"></script>
 </body>
