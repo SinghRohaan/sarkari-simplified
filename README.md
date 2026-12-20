@@ -82,3 +82,8 @@ The look has an idea behind it: cutting the red tape. Red only ever means a dead
 **Not an official government service. Always check the original notice.** The sample notices are made up.
 
 [MIT licensed](LICENSE). Built by [@SinghRohaan](https://github.com/SinghRohaan).
+
+<p align="center">
+  <img src="docs/pigeon.gif" width="78" alt="A pixel pigeon wearing an intern badge" /><br>
+  <sub>Reviewed by the pigeon. He has cut a lot of red tape. He also ate some of it.</sub>
+</p>
