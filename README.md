@@ -17,6 +17,17 @@ Then send it to your family on WhatsApp in one tap.
 
 Try it locally: run `python3 -m http.server` in this folder and open http://localhost:8000, then pick a sample.
 
+## Add your AI key
+
+The samples work without one. To simplify your own notice:
+
+1. Get a key from [Google Gemini](https://aistudio.google.com/app/apikey) or [Anthropic Claude](https://platform.claude.com/settings/keys).
+2. Open **AI key** at the top of the page, pick the provider, paste the key and save.
+
+The key is stored only in your browser and sent only to the provider you picked. To remove it, open **AI key** and choose **Forget key**. The provider may charge you for use beyond its free limits.
+
+If the AI gives a deadline or amount whose quote isn't in your notice, it's marked "Couldn't verify" instead of shown as fact.
+
 ## Privacy
 
 Runs entirely in your browser. There's no server and no account. Your notice is only sent to the AI provider you choose, using your own API key.
@@ -29,7 +40,7 @@ Built in public, one day at a time.
 |---|---|---|
 | 0 | Plan, design direction | ✅ |
 | 1 | Landing page, paste box, summary layout, three sample notices | ✅ |
-| 2 | Bring your own API key, English / हिंदी / मराठी, proof quotes | ⏳ |
+| 2 | Bring your own API key, English / हिंदी / मराठी, proof quotes ([screenshot](docs/day2.png)) | ✅ |
 | 3 | Upload PDFs and photos, including scanned notices | ⏳ |
 | 4 | Send on WhatsApp, download a share card | ⏳ |
 | 5 | Polish, accessibility, live on GitHub Pages | ⏳ |
