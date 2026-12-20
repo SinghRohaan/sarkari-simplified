@@ -7,6 +7,9 @@ export const labels = {
     none: 'No dates or amounts found in this notice.', note: 'Worth checking:',
     disclaimer: 'Not an official government service. Always check the original notice.',
     translating: 'Writing this in English…',
+    unverified: 'not verified', more: (n) => `+ ${n} more in the notice`,
+    whatsapp: 'Send on WhatsApp', copy: 'Copy summary', copied: 'Copied', save: 'Save as image',
+    copyFailed: 'Copying is blocked in this browser. Select the text and copy it instead.', saveFailed: 'The image couldn\'t be made. Take a screenshot instead.',
   },
   hi: {
     says: 'सार', who: 'यह किन पर लागू है', deadlines: 'ज़रूरी तारीखें और रकम', todo: 'आपको क्या करना है',
@@ -15,6 +18,9 @@ export const labels = {
     none: 'इस नोटिस में कोई तारीख या रकम नहीं मिली।', note: 'ध्यान दें:',
     disclaimer: 'यह सरकारी सेवा नहीं है। मूल नोटिस ज़रूर देखें।',
     translating: 'हिंदी में लिखा जा रहा है…',
+    unverified: 'पुष्टि नहीं हुई', more: (n) => `+ ${n} और, मूल नोटिस में`,
+    whatsapp: 'WhatsApp पर भेजें', copy: 'सार कॉपी करें', copied: 'कॉपी हो गया', save: 'फ़ोटो सेव करें',
+    copyFailed: 'यह ब्राउज़र कॉपी नहीं करने दे रहा। टेक्स्ट चुनकर कॉपी करें।', saveFailed: 'फ़ोटो नहीं बन पाई। स्क्रीनशॉट ले लें।',
   },
   mr: {
     says: 'थोडक्यात', who: 'हे कोणाला लागू आहे', deadlines: 'महत्त्वाच्या तारखा आणि रक्कम', todo: 'तुम्हाला काय करायचे आहे',
@@ -23,5 +29,8 @@ export const labels = {
     none: 'या सूचनेत कोणतीही तारीख किंवा रक्कम आढळली नाही.', note: 'लक्षात घ्या:',
     disclaimer: 'ही सरकारी सेवा नाही. मूळ सूचना नक्की पाहा.',
     translating: 'मराठीत लिहिले जात आहे…',
+    unverified: 'खात्री झाली नाही', more: (n) => `+ आणखी ${n}, मूळ सूचनेत`,
+    whatsapp: 'WhatsApp वर पाठवा', copy: 'सारांश कॉपी करा', copied: 'कॉपी झाले', save: 'फोटो सेव्ह करा',
+    copyFailed: 'हा ब्राउझर कॉपी करू देत नाही. मजकूर निवडून कॉपी करा.', saveFailed: 'फोटो तयार झाला नाही. स्क्रीनशॉट घ्या.',
   },
 };
