@@ -74,7 +74,10 @@ progress { flex: 1; height: 8px; accent-color: var(--carbon); min-width: 120px; 
 .row { display: flex; gap: 14px 18px; align-items: center; margin-top: 18px; flex-wrap: wrap; }
 .btn { background: var(--ink); color: #fff; border: 0; font-weight: 600; font-size: 17px; padding: 12px 26px; border-radius: 999px; }
 .btn:hover { background: #33364A; }
+.btn.green { background: var(--stamp); text-decoration: none; display: inline-block; }
+.btn.green:hover { background: #185A3C; }
 .btn.ghost { background: #fff; color: var(--ink); border: 1.5px solid #C8CAC2; }
+.btn.ghost:hover { background: #F4F5F1; }
 .lang { display: inline-flex; border: 1.5px solid #C8CAC2; border-radius: 999px; overflow: hidden; }
 .lang button { background: none; border: 0; padding: 8px 16px; font-size: 15px; }
 .lang button[aria-pressed="true"] { background: #fff; font-weight: 600; }
@@ -113,6 +116,7 @@ ul.todo { list-style: none; }
 ul.todo li { padding-left: 28px; position: relative; margin: 6px 0; }
 ul.todo li::before { content: "✓"; position: absolute; left: 4px; color: var(--stamp); font-weight: 700; }
 .sample-tag { display: inline-block; font-size: 13px; font-weight: 600; color: #5B5137; background: var(--manila); border-radius: 6px; padding: 1px 8px; margin-left: 6px; }
+.after .btn { font-size: 16px; }
 .after { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
 
 /* AI key */

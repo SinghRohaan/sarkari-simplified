@@ -5,6 +5,8 @@ import { openSettings } from './settings.js';
 import { getKey, getProvider } from './keys.js';
 import { summarise } from './ai.js';
 import { isReading, clearFile } from './filebox.js';
+import { shareText, whatsappLink } from './share.js';
+import { saveCard } from './card.js';
 import { markOriginal, splitNotice } from './quotes.js';
 
 const $ = (id) => document.getElementById(id);
@@ -35,6 +37,8 @@ function render(notice) {
       ? `<span class="q" id="q${i}">${l.unsure}</span></button>`
       : `<span class="q" id="q${i}">"${esc(d.quote)}"</span></button>`)).join('') ||
     `<p>${l.none}</p>`;
+  $('whatsapp').href = whatsappLink(shareText(s, lang, !!notice.sampleKey));
+  say('shareHint', '');
   $('note').hidden = !s.note;
   $('note').textContent = s.note ? `${l.note} ${s.note}` : '';
   $('todo').innerHTML = s.todo.map((t) => `<li>${esc(t)}</li>`).join('');
@@ -144,6 +148,30 @@ async function simplify() {
   }
 }
 $('simplify').addEventListener('click', simplify);
+
+// ---------- sharing ----------
+let copiedTimer;
+$('copy').addEventListener('click', async () => {
+  const l = labels[lang];
+  try {
+    await navigator.clipboard.writeText(shareText(current.summaries[lang], lang, !!current.sampleKey));
+  } catch {
+    say('shareHint', l.copyFailed);
+    return;
+  }
+  $('copy').textContent = l.copied;
+  clearTimeout(copiedTimer);
+  copiedTimer = setTimeout(() => { $('copy').textContent = labels[lang].copy; }, 2000);
+});
+
+$('save').addEventListener('click', async () => {
+  try {
+    await saveCard(current.summaries[lang], lang, !!current.sampleKey);
+    say('shareHint', '');
+  } catch {
+    say('shareHint', labels[lang].saveFailed);
+  }
+});
 
 // ---------- language switch: one choice, shown on both screens ----------
 function showLang(next) {
