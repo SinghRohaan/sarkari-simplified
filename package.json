@@ -2,5 +2,5 @@
   "name": "sarkari-simplified",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node tests/samples.test.mjs" }
+  "scripts": { "test": "node tests/samples.test.mjs && node --test tests/*.test.mjs" }
 }
