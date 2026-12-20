@@ -30,7 +30,7 @@ If the AI gives a deadline or amount whose quote isn't in your notice, it's mark
 
 ## Privacy
 
-Runs entirely in your browser. There's no server and no account. Your notice is only sent to the AI provider you choose, using your own API key.
+Runs entirely in your browser. There's no server and no account. PDFs and photos are read on your device and never uploaded; only the text of your notice is sent, and only to the AI provider you choose, using your own API key.
 
 ## Build log
 
@@ -41,7 +41,7 @@ Built in public, one day at a time.
 | 0 | Plan, design direction | ✅ |
 | 1 | Landing page, paste box, summary layout, three sample notices | ✅ |
 | 2 | Bring your own API key, English / हिंदी / मराठी, proof quotes ([screenshot](docs/day2.png)) | ✅ |
-| 3 | Upload PDFs and photos, including scanned notices | ⏳ |
+| 3 | Upload PDFs and photos, including scanned notices ([screenshot](docs/day3.png)) | ✅ |
 | 4 | Send on WhatsApp, download a share card | ⏳ |
 | 5 | Polish, accessibility, live on GitHub Pages | ⏳ |
 
