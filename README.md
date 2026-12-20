@@ -1,50 +1,84 @@
-# Sarkari Simplified
+<p align="center">
+  <img src="docs/hero.png" width="100%" alt="Sarkari Simplified: government notices, in words you'd actually use. A dense property tax notice turned into two plain cards: 31 January 2027, last day to pay in full, and 5% off." />
+</p>
 
-**Government notices, in words you'd actually use.**
+Government notices in India are long, formal and full of dates you can't afford to miss. Paste one in, or upload a PDF or photo, and Sarkari Simplified tells you **what it says, who it affects, when it's due and what to do**, in English, Hindi or Marathi.
 
-Paste, upload or photograph any Indian government notice, circular or GR, and get it back in plain English, Hindi or Marathi:
+## See it work
 
-- **What it says**, in two or three sentences
-- **Who it affects**
-- **Deadlines and amounts**, each with the exact line from the original as proof
-- **What you should do**, as a short checklist
+<p align="center">
+  <img src="docs/demo.gif" width="100%" alt="Demo: a property tax notice is pasted in, the red tape is cut, and a plain summary appears beside the original. Pointing at each deadline highlights the line it came from. The summary then switches to Hindi and Marathi." />
+</p>
 
-Then send it to your family on WhatsApp in one tap.
+## Why you can trust a deadline
 
-> Not an official government service. Always check the original notice.
+AI can make up a date. So every deadline and amount has to bring its proof: the exact words from the notice.
 
-![Day 1: a sample property-tax notice, simplified](docs/day1.png)
+The app looks for those words in the original. If they're there, they're underlined so you can check them yourself. If they aren't, the deadline is marked **"Couldn't verify"** instead of being shown as fact.
 
-Try it locally: run `python3 -m http.server` in this folder and open http://localhost:8000, then pick a sample.
+## What it does
 
-## Add your AI key
+| | |
+|---|---|
+| **Reads what you have** | Pasted text, PDFs, scans and phone photos, including printed Hindi and Marathi |
+| **Three languages** | Switch between English, हिंदी and मराठी on the same notice |
+| **Made to forward** | Send the summary on WhatsApp, copy it, or save it as an image |
+| **Private by design** | No server and no account. Files are read on your device and never uploaded |
 
-The samples work without one. To simplify your own notice:
+<table>
+  <tr>
+    <td width="66%"><img src="docs/marathi.png" alt="A scholarship notice explained in Marathi, beside the original English notice" /></td>
+    <td width="34%"><img src="docs/day4.png" alt="The share card: pay your full property tax by 31 January and get 5% off" /></td>
+  </tr>
+  <tr>
+    <td align="center">The original stays beside the plain version</td>
+    <td align="center">The card you can share</td>
+  </tr>
+</table>
 
-1. Get a key from [Google Gemini](https://aistudio.google.com/app/apikey) or [Anthropic Claude](https://platform.claude.com/settings/keys).
-2. Open **AI key** at the top of the page, pick the provider, paste the key and save.
+## Try it
 
-The key is stored only in your browser and sent only to the provider you picked. To remove it, open **AI key** and choose **Forget key**. The provider may charge you for use beyond its free limits.
+```bash
+git clone https://github.com/SinghRohaan/sarkari-simplified
+cd sarkari-simplified
+python3 -m http.server
+```
 
-If the AI gives a deadline or amount whose quote isn't in your notice, it's marked "Couldn't verify" instead of shown as fact.
+Open http://localhost:8000 and pick a sample. The three samples need no setup.
 
-## Privacy
+**To use your own notice**, add an AI key: get one from [Google Gemini](https://aistudio.google.com/app/apikey) or [Anthropic Claude](https://platform.claude.com/settings/keys), then open **AI key** at the top of the page and paste it in. The key is stored only in your browser, and it goes only to the provider you picked, along with the text of your notice. **Forget key** removes it. The provider may charge for use beyond its free limits.
 
-Runs entirely in your browser. There's no server and no account. PDFs and photos are read on your device and never uploaded; only the text of your notice is sent, and only to the AI provider you choose, using your own API key.
+## Under the hood
 
-## Build log
+Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
 
-Built in public, one day at a time.
+| File | Job |
+|---|---|
+| [`js/ai.js`](js/ai.js) | Asks the AI for a summary in a fixed format and turns every failure into a clear message |
+| [`js/quotes.js`](js/quotes.js) | Checks each quote against the original and highlights it |
+| [`js/upload.js`](js/upload.js) | Reads PDFs with pdf.js, and scans or photos with Tesseract |
+| [`js/card.js`](js/card.js) | Draws the share image, fitted to any length of summary |
+| [`tests/`](tests) | Run with `npm test` |
 
-| Day | What ships | Status |
-|---|---|---|
-| 0 | Plan, design direction | ✅ |
-| 1 | Landing page, paste box, summary layout, three sample notices | ✅ |
-| 2 | Bring your own API key, English / हिंदी / मराठी, proof quotes ([screenshot](docs/day2.png)) | ✅ |
-| 3 | Upload PDFs and photos, including scanned notices ([screenshot](docs/day3.png)) | ✅ |
-| 4 | Send on WhatsApp, download a share card ([card](docs/day4.png)) | ✅ |
-| 5 | Polish, accessibility, live on GitHub Pages | ⏳ |
+The look has an idea behind it: cutting the red tape. Red only ever means a deadline or money, and blue only ever means "this came from the original". The full reasoning is in [DESIGN.md](DESIGN.md).
 
-Design decisions live in [DESIGN.md](DESIGN.md).
+<details>
+<summary><b>How it was built, day by day</b></summary>
+<br>
 
-Built by [@SinghRohaan](https://github.com/SinghRohaan).
+| Day | What shipped |
+|---|---|
+| 0 | Plan and design direction |
+| 1 | Landing page, summary layout, three sample notices ([screenshot](docs/day1.png)) |
+| 2 | Your own AI key, three languages, proof quotes ([screenshot](docs/day2.png)) |
+| 3 | PDFs, scans and photos ([screenshot](docs/day3.png)) |
+| 4 | WhatsApp sharing and the share card ([card](docs/day4.png)) |
+| 5 | Accessibility pass and automatic deploys |
+
+</details>
+
+---
+
+**Not an official government service. Always check the original notice.** The sample notices are made up.
+
+[MIT licensed](LICENSE). Built by [@SinghRohaan](https://github.com/SinghRohaan).
