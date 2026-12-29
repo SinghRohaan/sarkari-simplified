@@ -66,3 +66,12 @@ test('marks survive HTML in the notice and overlapping quotes', () => {
   assert.ok(!html.includes('<b>'));
   assert.ok(html.includes('data-q="0 1"'));
 });
+
+test('a real quote with the wrong date is flagged, with the reason', () => {
+  const s = toSummary(JSON.stringify({
+    ...answer,
+    deadlines_and_amounts: [{ value: '30 Jan 2027', item: 'last day', source_quote: 'on or before 31st January 2027' }],
+  }), notice);
+  assert.equal(s.deadlines[0].verified, false);
+  assert.equal(s.deadlines[0].why, 'value');
+});
