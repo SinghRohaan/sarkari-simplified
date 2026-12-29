@@ -1,5 +1,5 @@
 // Turns a notice into a plain-language summary using the person's own key.
-import { findQuote } from './quotes.js';
+import { findQuote, valueInQuote } from './quotes.js';
 
 export const MAX_CHARS = 60000;
 const TIMEOUT_MS = 90000;
@@ -121,9 +121,11 @@ export function toSummary(raw, notice) {
   return {
     says: a.what_it_says.trim(),
     who: a.who_it_affects.trim(),
-    deadlines: a.deadlines_and_amounts.map((d) => ({
-      value: d.value.trim(), item: d.item.trim(), quote: d.source_quote.trim(), verified: !!findQuote(notice, d.source_quote),
-    })),
+    deadlines: a.deadlines_and_amounts.map((d) => {
+      // Verified only if the quote is in the notice AND the date or amount is in the quote.
+      const why = !findQuote(notice, d.source_quote) ? 'quote' : !valueInQuote(d.value, d.source_quote) ? 'value' : null;
+      return { value: d.value.trim(), item: d.item.trim(), quote: d.source_quote.trim(), verified: !why, ...(why && { why }) };
+    }),
     todo: a.what_to_do.map((t) => t.trim()).filter(Boolean),
     note: str(a.confidence_notes) ? a.confidence_notes.trim() : '',
   };

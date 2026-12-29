@@ -34,7 +34,7 @@ function render(notice) {
   $('deadlines').innerHTML = s.deadlines.map((d, i) =>
     `<button type="button" class="dl${d.verified === false ? ' unsure' : ''}" data-q="${i}" aria-describedby="q${i}"><b>${esc(d.value)}</b>${esc(d.item)}` +
     (d.verified === false
-      ? `<span class="q" id="q${i}">${l.unsure}</span></button>`
+      ? `<span class="q" id="q${i}">${d.why === 'value' ? l.mismatch : l.unsure}</span></button>`
       : `<span class="q" id="q${i}">"${esc(d.quote)}"</span></button>`)).join('') ||
     `<p>${l.none}</p>`;
   $('whatsapp').href = whatsappLink(shareText(s, lang, !!notice.sampleKey));
